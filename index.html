@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunker da Aprovação – Legislação</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vd: #1a2e1a; --vm: #2d5a1e; --vc: #4a8c2a; --vb: #5db832;
+  --ou: #c9a227; --ol: #e8c547;
+  --br: #f0f0e8; --ci: #888f82; --pt: #0a0f0a; --pt2: #0d130d;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--pt);
+  font-family:'Barlow',sans-serif;
+  color:var(--br);
+  overflow-x:hidden;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.12) 2px,rgba(0,0,0,.12) 4px),
+    repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(0,0,0,.05) 2px,rgba(0,0,0,.05) 4px);
+  pointer-events:none;
+}
+body::after {
+  content:''; position:fixed; inset:0; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 34L0 84V50l28 16 28-16v34L28 100z' fill='none' stroke='rgba(201,162,39,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.page { position:relative; z-index:1; }
+
+/* ── HERO ── */
+.hero {
+  padding:60px 24px 48px;
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; overflow:hidden;
+}
+.hero-glow {
+  position:absolute; top:-100px; left:50%; transform:translateX(-50%);
+  width:500px; height:500px;
+  background:radial-gradient(circle,rgba(93,184,50,.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,rgba(201,162,39,.12),rgba(201,162,39,.05));
+  border:1px solid rgba(201,162,39,.4); border-radius:100px;
+  padding:5px 16px; margin-bottom:20px;
+  animation:fadeDown .6s ease both;
+}
+.hero-badge span { font-family:'Barlow Condensed',sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--ol); }
+.dot { width:6px; height:6px; border-radius:50%; background:var(--vb); box-shadow:0 0 8px var(--vb); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+.hero-logo {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(50px,12vw,88px); letter-spacing:5px; line-height:.9;
+  text-shadow:0 0 60px rgba(93,184,50,.2),4px 4px 0 rgba(0,0,0,.5);
+  animation:fadeDown .6s ease .1s both;
+}
+.hero-logo span { color:var(--vb); }
+.hero-tagline {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(14px,3.5vw,20px); letter-spacing:4px; text-transform:uppercase;
+  color:var(--ou); margin-top:10px; opacity:.9;
+  animation:fadeDown .6s ease .2s both;
+}
+.hero-desc {
+  max-width:460px; font-size:14px; line-height:1.7;
+  color:rgba(240,240,232,.6); margin-top:16px;
+  animation:fadeDown .6s ease .3s both;
+}
+
+/* ── TAB NAV ── */
+.tab-nav-wrap {
+  max-width:760px; margin:40px auto 0; padding:0 16px;
+  animation:fadeUp .6s ease .4s both;
+}
+.tab-nav-label {
+  font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:4px;
+  color:var(--ou); margin-bottom:12px; text-align:center;
+  opacity:.7;
+}
+.tab-nav {
+  display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;
+  scrollbar-width:none;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.07); border-radius:8px;
+  padding:6px;
+}
+.tab-nav::-webkit-scrollbar { display:none; }
+.tab-btn {
+  flex:1; min-width:140px;
+  background:transparent; border:1px solid rgba(255,255,255,.08);
+  border-radius:6px; padding:10px 14px; cursor:pointer;
+  transition:all .22s; text-align:left;
+}
+.tab-btn:hover { background:rgba(93,184,50,.06); border-color:rgba(93,184,50,.2); }
+.tab-btn.active {
+  background:linear-gradient(135deg,rgba(45,90,30,.8),rgba(26,46,26,.9));
+  border-color:var(--vb);
+  box-shadow:0 0 16px rgba(93,184,50,.15);
+}
+.tab-btn-code {
+  font-family:'Bebas Neue',sans-serif; font-size:11px; letter-spacing:2px;
+  color:var(--ou); display:block; margin-bottom:3px;
+}
+.tab-btn-name {
+  font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700;
+  color:rgba(240,240,232,.8); display:block; line-height:1.2;
+}
+.tab-btn.active .tab-btn-name { color:var(--br); }
+.tab-btn-tag {
+  display:inline-block; margin-top:5px;
+  background:rgba(93,184,50,.15); border:1px solid rgba(93,184,50,.25);
+  border-radius:4px; padding:2px 7px;
+  font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:1px;
+  color:var(--vb);
+}
+
+/* ── TAB CONTENT ── */
+.tab-content-wrap {
+  max-width:760px; margin:0 auto; padding:28px 16px 70px;
+}
+.tab-panel { display:none; }
+.tab-panel.active { display:block; animation:fadeIn .4s ease both; }
+
+/* ── SECTION LABEL ── */
+.sec-label {
+  display:flex; align-items:center; gap:10px; margin-bottom:22px;
+}
+.sec-line { height:1px; flex:1; background:linear-gradient(to right,var(--ou),transparent); }
+.sec-line.r { background:linear-gradient(to left,var(--ou),transparent); }
+.sec-text {
+  font-family:'Bebas Neue',sans-serif; font-size:11px; letter-spacing:3px;
+  color:var(--ou); white-space:nowrap;
+}
+
+/* ── RESUMO ── */
+.resumo-card {
+  background:linear-gradient(135deg,rgba(26,46,26,.85),rgba(10,20,10,.9));
+  border:1px solid rgba(93,184,50,.18); border-radius:10px;
+  padding:28px 24px; margin-bottom:20px;
+}
+.resumo-title {
+  font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:2px;
+  color:var(--br); margin-bottom:6px;
+}
+.resumo-sub {
+  font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--ou); margin-bottom:14px;
+}
+.resumo-text {
+  font-size:14px; line-height:1.8; color:rgba(240,240,232,.7);
+}
+.resumo-text strong { color:var(--vb); font-weight:600; }
+
+.pilares-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px;
+  margin-top:20px;
+}
+.pilar {
+  background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07);
+  border-radius:8px; padding:14px; transition:all .2s;
+}
+.pilar:hover { border-color:rgba(93,184,50,.25); background:rgba(93,184,50,.04); }
+.pilar-icon { font-size:20px; margin-bottom:8px; display:block; }
+.pilar-title {
+  font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase; color:var(--ol); margin-bottom:5px;
+}
+.pilar-text { font-size:12px; line-height:1.5; color:rgba(240,240,232,.5); }
+
+/* ── ARTIGOS ── */
+.artigos-list { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+.artigo-item {
+  background:rgba(10,20,10,.7); border:1px solid rgba(255,255,255,.07);
+  border-left:3px solid var(--vb); border-radius:0 8px 8px 0;
+  padding:16px 18px; transition:all .2s;
+  cursor:pointer;
+}
+.artigo-item:hover { background:rgba(93,184,50,.05); border-color:rgba(93,184,50,.25); border-left-color:var(--ol); }
+.artigo-header { display:flex; align-items:center; gap:12px; }
+.artigo-num {
+  font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:1px;
+  color:var(--vb); min-width:52px;
+  text-shadow:0 0 12px rgba(93,184,50,.3);
+}
+.artigo-title-text {
+  font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700;
+  color:rgba(240,240,232,.9);
+}
+.artigo-expand { margin-left:auto; color:var(--ou); font-size:12px; transition:transform .2s; }
+.artigo-item.open .artigo-expand { transform:rotate(180deg); }
+.artigo-body {
+  display:none; margin-top:12px; padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.06);
+  font-size:13px; line-height:1.75; color:rgba(240,240,232,.6);
+}
+.artigo-body em { color:var(--ol); font-style:normal; font-weight:600; }
+.artigo-item.open .artigo-body { display:block; }
+
+/* ── MAPA MENTAL ── */
+.mapa-wrap {
+  background:rgba(10,20,10,.8); border:1px solid rgba(93,184,50,.15);
+  border-radius:10px; padding:24px; overflow-x:auto;
+  margin-bottom:20px;
+}
+.mapa-title {
+  font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:2px;
+  color:var(--ou); margin-bottom:20px; text-align:center;
+}
+
+/* SVG mapa */
+.mapa-svg { width:100%; min-width:600px; display:block; }
+
+/* ── CTA BOX ── */
+.cta-box {
+  background:linear-gradient(135deg,rgba(45,90,30,.15),rgba(10,20,10,.9));
+  border:2px solid var(--ou); border-radius:10px;
+  padding:28px 24px; text-align:center;
+  box-shadow:0 0 40px rgba(201,162,39,.07);
+  position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(to right,transparent,var(--ol),transparent);
+}
+.cta-label {
+  display:inline-block;
+  background:linear-gradient(135deg,var(--ou),#a07a10);
+  border-radius:4px; padding:3px 12px; margin-bottom:12px;
+  font-family:'Bebas Neue',sans-serif; font-size:11px; letter-spacing:3px; color:var(--pt);
+}
+.cta-title {
+  font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:2px;
+  color:var(--br); margin-bottom:6px;
+}
+.cta-sub { font-size:13px; color:rgba(240,240,232,.5); margin-bottom:18px; }
+.cta-price { font-family:'Bebas Neue',sans-serif; font-size:44px; color:var(--vb);
+  text-shadow:0 0 20px rgba(93,184,50,.35); line-height:1; margin-bottom:4px;
+}
+.cta-pix { font-family:'Barlow Condensed',sans-serif; font-size:12px; letter-spacing:2px;
+  color:var(--ci); margin-bottom:18px; }
+.cta-pix strong { color:var(--ol); }
+.btn-cta {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; background:linear-gradient(135deg,var(--vc),#2a5512);
+  border:2px solid var(--vb); border-radius:6px;
+  padding:16px 28px;
+  font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px;
+  color:var(--br); text-decoration:none;
+  box-shadow:0 0 24px rgba(93,184,50,.18); transition:all .25s;
+}
+.btn-cta:hover { transform:translateY(-2px); box-shadow:0 8px 36px rgba(93,184,50,.32); }
+.garantia {
+  margin-top:12px; font-family:'Barlow Condensed',sans-serif;
+  font-size:11px; letter-spacing:1px; color:rgba(240,240,232,.35);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top:1px solid rgba(255,255,255,.05);
+  padding:28px 24px; text-align:center;
+}
+.footer-logo { font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:4px; color:rgba(240,240,232,.3); }
+.footer-logo span { color:rgba(93,184,50,.45); }
+.footer-sub { font-family:'Barlow Condensed',sans-serif; font-size:10px; letter-spacing:2px;
+  color:rgba(240,240,232,.18); margin-top:5px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp   { from{opacity:0;transform:translateY(14px)}  to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+
+.reveal { opacity:0; transform:translateY(18px); transition:opacity .55s,transform .55s; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+@media(max-width:480px){
+  .tab-btn { min-width:120px; }
+  .pilares-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><div class="dot"></div><span>Legislação Específica · Concursos Públicos</span></div>
+  <div class="hero-logo">BUNKER <span>DA</span><br>APROVAÇÃO</div>
+  <div class="hero-tagline">📖 Estude cada lei no detalhe</div>
+  <p class="hero-desc">Acesse resumos, mapas mentais e os artigos mais cobrados de cada legislação. Selecione a lei abaixo e comece agora.</p>
+</div>
+
+<!-- ══ ABAS ══ -->
+<div class="tab-nav-wrap reveal">
+  <div class="tab-nav-label">★ SELECIONE A LEGISLAÇÃO ★</div>
+  <div class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="art225" onclick="switchTab('art225')">
+      <span class="tab-btn-code">CF/88</span>
+      <span class="tab-btn-name">Art. 225 – Meio Ambiente</span>
+      <span class="tab-btn-tag">Constitucional</span>
+    </button>
+    <!-- Mais abas podem ser adicionadas aqui -->
+    <button class="tab-btn" data-tab="em-breve-1" onclick="switchTab('em-breve-1')">
+      <span class="tab-btn-code">EM BREVE</span>
+      <span class="tab-btn-name">Próxima Legislação</span>
+      <span class="tab-btn-tag">+ Novo</span>
+    </button>
+    <button class="tab-btn" data-tab="em-breve-2" onclick="switchTab('em-breve-2')">
+      <span class="tab-btn-code">EM BREVE</span>
+      <span class="tab-btn-name">Próxima Legislação</span>
+      <span class="tab-btn-tag">+ Novo</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ CONTEÚDO DAS ABAS ══ -->
+<div class="tab-content-wrap">
+
+  <!-- ── ABA: ART. 225 ── -->
+  <div class="tab-panel active" id="tab-art225">
+
+    <!-- RESUMO -->
+    <div class="sec-label reveal"><div class="sec-line"></div><div class="sec-text">★ Resumo ★</div><div class="sec-line r"></div></div>
+
+    <div class="resumo-card reveal">
+      <div class="resumo-title">Art. 225 – Meio Ambiente</div>
+      <div class="resumo-sub">Constituição Federal de 1988 · Capítulo VI</div>
+      <p class="resumo-text">
+        O Art. 225 da CF/88 é o principal dispositivo constitucional de proteção ambiental do Brasil. Estabelece o <strong>direito ao meio ambiente ecologicamente equilibrado</strong> como bem de uso comum do povo e essencial à sadia qualidade de vida, impondo ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.
+      </p>
+      <p class="resumo-text" style="margin-top:12px;">
+        Está organizado em um <strong>caput</strong> (direito fundamental) e <strong>7 parágrafos</strong>, cada um detalhando deveres do Estado, proteções específicas e responsabilidades. É base para inúmeras legislações ambientais infraconstitucionais e praticamente obrigatório em concursos que envolvem direito ambiental, administrativo ou constitucional.
+      </p>
+      <div class="pilares-grid">
+        <div class="pilar"><span class="pilar-icon">⚖️</span><div class="pilar-title">Direito Fundamental</div><div class="pilar-text">Meio ambiente equilibrado como direito de todos</div></div>
+        <div class="pilar"><span class="pilar-icon">🏛️</span><div class="pilar-title">Dever do Estado</div><div class="pilar-text">Incumbências constitucionais do Poder Público</div></div>
+        <div class="pilar"><span class="pilar-icon">🌿</span><div class="pilar-title">Biomas Protegidos</div><div class="pilar-text">Floresta Amazônica, Mata Atlântica, Pantanal e mais</div></div>
+        <div class="pilar"><span class="pilar-icon">⚡</span><div class="pilar-title">Responsabilidade</div><div class="pilar-text">Penal, civil e administrativa por dano ambiental</div></div>
+      </div>
+    </div>
+
+    <!-- MAPA MENTAL -->
+    <div class="sec-label reveal" style="margin-top:32px;"><div class="sec-line"></div><div class="sec-text">★ Mapa Mental ★</div><div class="sec-line r"></div></div>
+
+    <div class="mapa-wrap reveal">
+      <div class="mapa-title">ART. 225 · CF/88 — VISÃO GERAL</div>
+      <svg class="mapa-svg" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="rgba(93,184,50,0.5)"/>
+          </marker>
+        </defs>
+
+        <!-- Centro -->
+        <rect x="240" y="165" width="220" height="68" rx="8" fill="#1a3a1a" stroke="#5db832" stroke-width="2" filter="url(#glow)"/>
+        <text x="350" y="192" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="17" fill="#5db832" letter-spacing="2">ART. 225 CF/88</text>
+        <text x="350" y="213" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="12" fill="rgba(240,240,232,0.6)">Meio Ambiente</text>
+        <text x="350" y="228" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="11" fill="rgba(201,162,39,0.7)">CAPUT + 7 PARÁGRAFOS</text>
+
+        <!-- CAPUT -->
+        <line x1="350" y1="165" x2="350" y2="98" stroke="rgba(93,184,50,0.35)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="248" y="48" width="204" height="50" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.4)" stroke-width="1.5"/>
+        <text x="350" y="70" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#e8c547" letter-spacing="1">CAPUT</text>
+        <text x="350" y="86" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="11" fill="rgba(240,240,232,0.55)">Direito ao meio ambiente</text>
+        <text x="350" y="98" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">equilibrado — bem comum</text>
+
+        <!-- §1 -->
+        <line x1="240" y1="185" x2="148" y2="120" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="78" width="128" height="48" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="84" y="99" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#5db832" letter-spacing="1">§1º — INCUMBÊNCIAS</text>
+        <text x="84" y="114" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.5)">Deveres do Poder Público</text>
+        <text x="84" y="125" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">(incisos I a VII)</text>
+
+        <!-- §2 -->
+        <line x1="240" y1="195" x2="140" y2="200" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="175" width="120" height="48" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="80" y="196" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#5db832" letter-spacing="1">§2º — EXPLORAÇÃO</text>
+        <text x="80" y="211" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.5)">Recuperação do ambiente</text>
+        <text x="80" y="222" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">degradado obrigatória</text>
+
+        <!-- §3 -->
+        <line x1="240" y1="215" x2="140" y2="280" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="20" y="260" width="120" height="48" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="80" y="281" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#5db832" letter-spacing="1">§3º — SANÇÕES</text>
+        <text x="80" y="296" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.5)">Penal · Civil · Adm.</text>
+        <text x="80" y="307" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">PJ também responde</text>
+
+        <!-- §4 -->
+        <line x1="350" y1="233" x2="350" y2="300" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="248" y="300" width="204" height="52" rx="6" fill="#0d1f0d" stroke="rgba(201,162,39,0.4)" stroke-width="1.5"/>
+        <text x="350" y="322" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#e8c547" letter-spacing="1">§4º — PATRIMÔNIO NACIONAL</text>
+        <text x="350" y="338" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.55)">Floresta Amazônica · Mata Atlântica</text>
+        <text x="350" y="350" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">Serra do Mar · Pantanal · Zona Costeira</text>
+
+        <!-- §5 -->
+        <line x1="460" y1="215" x2="558" y2="280" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="560" y="260" width="120" height="48" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="620" y="281" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#5db832" letter-spacing="1">§5º — TERRAS</text>
+        <text x="620" y="296" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.5)">Indisponibilidade</text>
+        <text x="620" y="307" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">de terras devolutas</text>
+
+        <!-- §6 -->
+        <line x1="460" y1="200" x2="555" y2="200" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="557" y="176" width="124" height="48" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="619" y="197" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#5db832" letter-spacing="1">§6º — USINAS</text>
+        <text x="619" y="212" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.5)">Nucleares · localização</text>
+        <text x="619" y="223" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">definida em lei federal</text>
+
+        <!-- §7 -->
+        <line x1="460" y1="185" x2="554" y2="118" stroke="rgba(93,184,50,0.3)" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="557" y="78" width="124" height="48" rx="6" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="619" y="99" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="12" fill="#5db832" letter-spacing="1">§7º — FAUNA</text>
+        <text x="619" y="114" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.5)">Vedação de crueldade</text>
+        <text x="619" y="125" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">contra animais</text>
+
+        <!-- Legenda -->
+        <rect x="20" y="380" width="10" height="10" rx="2" fill="#1a3a1a" stroke="#5db832" stroke-width="1.5"/>
+        <text x="36" y="390" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">Núcleo central</text>
+        <rect x="120" y="380" width="10" height="10" rx="2" fill="#0d1f0d" stroke="rgba(201,162,39,0.4)" stroke-width="1.5"/>
+        <text x="136" y="390" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">Mais cobrado em prova</text>
+        <rect x="270" y="380" width="10" height="10" rx="2" fill="#0d1f0d" stroke="rgba(93,184,50,0.35)" stroke-width="1.2"/>
+        <text x="286" y="390" font-family="'Barlow Condensed',sans-serif" font-size="10" fill="rgba(240,240,232,0.4)">Parágrafos</text>
+      </svg>
+    </div>
+
+    <!-- ARTIGOS -->
+    <div class="sec-label reveal" style="margin-top:32px;"><div class="sec-line"></div><div class="sec-text">★ Artigos Principais ★</div><div class="sec-line r"></div></div>
+
+    <div class="artigos-list reveal">
+      <div class="artigo-item" onclick="toggleArtigo(this)">
+        <div class="artigo-header">
+          <div class="artigo-num">CAPUT</div>
+          <div class="artigo-title-text">Direito ao Meio Ambiente Equilibrado</div>
+          <div class="artigo-expand">▼</div>
+        </div>
+        <div class="artigo-body">
+          "Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de <em>uso comum do povo</em> e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as <em>presentes e futuras gerações</em>."<br><br>
+          ⚠️ <em>Atenção:</em> É um direito difuso, transgeracional. A palavra "todos" inclui pessoas jurídicas e até o Estado.
+        </div>
+      </div>
+
+      <div class="artigo-item" onclick="toggleArtigo(this)">
+        <div class="artigo-header">
+          <div class="artigo-num">§1º</div>
+          <div class="artigo-title-text">Incumbências do Poder Público (Incisos I–VII)</div>
+          <div class="artigo-expand">▼</div>
+        </div>
+        <div class="artigo-body">
+          O §1º elenca 7 incumbências essenciais do Estado. As mais cobradas:<br><br>
+          <em>I</em> – Preservar e restaurar processos ecológicos essenciais<br>
+          <em>II</em> – Preservar a diversidade e integridade do patrimônio genético<br>
+          <em>III</em> – Espaços territoriais especialmente protegidos (APA, RESEX, etc.)<br>
+          <em>IV</em> – Estudo prévio de impacto ambiental (EIA/RIMA) para obras potencialmente lesivas<br>
+          <em>V</em> – Controle de produção, comercialização e emprego de técnicas que gerem risco<br>
+          <em>VI</em> – Educação ambiental em todos os níveis de ensino<br>
+          <em>VII</em> – Proteger fauna e flora, vedada a crueldade a animais
+        </div>
+      </div>
+
+      <div class="artigo-item" onclick="toggleArtigo(this)">
+        <div class="artigo-header">
+          <div class="artigo-num">§3º</div>
+          <div class="artigo-title-text">Responsabilidade por Dano Ambiental</div>
+          <div class="artigo-expand">▼</div>
+        </div>
+        <div class="artigo-body">
+          As condutas lesivas ao meio ambiente sujeitam os infratores a sanções <em>penais</em>, <em>civis</em> e <em>administrativas</em>, podendo essas sanções ser aplicadas cumulativamente.<br><br>
+          ⚠️ <em>Destaque:</em> As <em>pessoas jurídicas</em> também podem ser responsabilizadas penalmente — exceção ao princípio da responsabilidade penal individual. Tema muito recorrente em provas de direito ambiental e constitucional.
+        </div>
+      </div>
+
+      <div class="artigo-item" onclick="toggleArtigo(this)">
+        <div class="artigo-header">
+          <div class="artigo-num">§4º</div>
+          <div class="artigo-title-text">Patrimônio Nacional – Biomas Protegidos</div>
+          <div class="artigo-expand">▼</div>
+        </div>
+        <div class="artigo-body">
+          São considerados Patrimônio Nacional:<br><br>
+          🌳 <em>Floresta Amazônica brasileira</em><br>
+          🌿 <em>Mata Atlântica</em><br>
+          🏔️ <em>Serra do Mar</em><br>
+          🐊 <em>Pantanal Mato-Grossense</em><br>
+          🌊 <em>Zona Costeira</em><br><br>
+          A utilização desses biomas só pode ocorrer dentro de condições que assegurem a preservação do meio ambiente, inclusive quanto ao uso dos recursos naturais.
+        </div>
+      </div>
+
+      <div class="artigo-item" onclick="toggleArtigo(this)">
+        <div class="artigo-header">
+          <div class="artigo-num">§7º</div>
+          <div class="artigo-title-text">Proteção da Fauna – Vedação de Crueldade</div>
+          <div class="artigo-expand">▼</div>
+        </div>
+        <div class="artigo-body">
+          Incluído pela EC 96/2017, o §7º estabelece que práticas desportivas que utilizem animais <em>não são consideradas crueldade</em> quando forem manifestações culturais registradas como patrimônio cultural imaterial — desde que regulamentadas por lei específica que assegure o bem-estar dos animais.<br><br>
+          ⚠️ <em>Atenção:</em> Isso criou uma exceção constitucional para práticas como a vaquejada. Ponto muito polêmico e cobrado em provas.
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box reveal" style="margin-top:32px;">
+      <div class="cta-label">🔒 MATERIAL COMPLETO</div>
+      <div class="cta-title">Pacote Legislação Ambiental – IPAAM</div>
+      <p class="cta-sub">Mapas mentais + resumos comentados + legislação completa em PDF</p>
+      <div class="cta-price">R$ 19,99</div>
+      <div class="cta-pix">no <strong>PIX</strong> · Acesso imediato</div>
+      <a href="https://pay.kiwify.com.br/XlxzIoe" class="btn-cta">🎯 GARANTIR MEU ACESSO</a>
+      <div class="garantia">🛡️ Pagamento 100% seguro · Kiwify · Cartão, Boleto ou Pix</div>
+    </div>
+  </div>
+
+  <!-- ── ABA: EM BREVE 1 ── -->
+  <div class="tab-panel" id="tab-em-breve-1">
+    <div style="text-align:center; padding:60px 20px;">
+      <div style="font-size:48px; margin-bottom:16px;">🔐</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:3px; color:var(--ou); margin-bottom:8px;">EM BREVE</div>
+      <p style="font-size:14px; color:rgba(240,240,232,0.45); max-width:320px; margin:0 auto; line-height:1.7;">Esta legislação será adicionada em breve. Entre no grupo do WhatsApp para ser avisado quando estiver disponível.</p>
+      <a href="https://chat.whatsapp.com/DupbKRIfa4yCGvsTqMz1CM" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;border-radius:6px;padding:12px 24px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;text-decoration:none;margin-top:20px;">💬 ENTRAR NO GRUPO</a>
+    </div>
+  </div>
+
+  <!-- ── ABA: EM BREVE 2 ── -->
+  <div class="tab-panel" id="tab-em-breve-2">
+    <div style="text-align:center; padding:60px 20px;">
+      <div style="font-size:48px; margin-bottom:16px;">🔐</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:32px; letter-spacing:3px; color:var(--ou); margin-bottom:8px;">EM BREVE</div>
+      <p style="font-size:14px; color:rgba(240,240,232,0.45); max-width:320px; margin:0 auto; line-height:1.7;">Esta legislação será adicionada em breve. Entre no grupo do WhatsApp para ser avisado quando estiver disponível.</p>
+      <a href="https://chat.whatsapp.com/DupbKRIfa4yCGvsTqMz1CM" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;border-radius:6px;padding:12px 24px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#fff;text-decoration:none;margin-top:20px;">💬 ENTRAR NO GRUPO</a>
+    </div>
+  </div>
+
+</div><!-- /tab-content-wrap -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">BUNKER <span>DA APROVAÇÃO</span></div>
+  <div class="footer-sub">🔥 Especialista em Legislação para Concursos · @bunkerdaprovacao</div>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+}
+
+function toggleArtigo(el) {
+  el.classList.toggle('open');
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
